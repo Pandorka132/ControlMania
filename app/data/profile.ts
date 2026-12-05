@@ -10,4 +10,3 @@ export const profile = {
   qualification: "[Végzettség, intézmény]",
   registration: "[Kamarai névjegyzéki szám]",
 } as const;
-  
