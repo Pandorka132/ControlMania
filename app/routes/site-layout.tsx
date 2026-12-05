@@ -80,12 +80,12 @@ export default function SiteLayout() {
                                 onClick={() => setMenuOpen(open => !open)}>{menuOpen ? "Bezárás" : "Menü"}</button>
                     </div>
                     <nav
-                        className={menuOpen ? "absolute inset-x-0 top-18 z-40 flex flex-col gap-1 border-b border-stone-200 bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:p-0" : "hidden md:flex md:items-center md:gap-5"}
+                        className={menuOpen ? "absolute inset-x-0 top-18 z-40 flex flex-col gap-0 border-b border-stone-200 bg-white p-4 md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:p-0" : "hidden md:flex md:items-center md:gap-5"}
                         aria-label="Fő navigáció">
                         {navItems.map(item => <NavLink viewTransition key={item.to} to={item.to} onClick={closeMenu}
-                                                       className={({isActive}) => `theme-nav-item rounded-md px-2.5 py-1.5 text-sm font-medium ${isActive ? "is-active" : ""}`}>{item.label}</NavLink>)}
+                                                       className={({isActive}) => `theme-nav-item rounded-md px-3 py-2 text-sm font-medium ${isActive ? "is-active" : ""}`}>{item.label}</NavLink>)}
                         <Link viewTransition
-                              className="mt-1 theme-nav-button px-3 py-2 text-sm font-medium transition-colors md:mt-0 rounded-md"
+                              className="mt-1 theme-nav-button px-4 py-2 text-sm font-medium transition-colors md:mt-0 rounded-md"
                               to="/kapcsolat" onClick={closeMenu}>Kapcsolat</Link>
                     </nav>
                 </div>

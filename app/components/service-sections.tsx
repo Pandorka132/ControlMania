@@ -82,7 +82,7 @@ export function ServiceProcess({eyebrow, title, highlight, items}: ServiceGridPr
                 <div className="mt-10 grid gap-5 md:grid-cols-3">
                     {items.map((item, index) => (
                         <article className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm sm:p-7" key={item.title}>
-                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white text-sm font-bold text-emerald-800 ring-1 ring-stone-200">{index + 1}</span>
+                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-stone-100 text-sm font-bold text-emerald-800">{index + 1}</span>
                             <h3 className="mt-5 font-semibold">{item.title}</h3>
                             <p className="mt-3 text-sm leading-7 text-stone-600">{item.description}</p>
                         </article>
