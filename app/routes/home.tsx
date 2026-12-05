@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/home";
+import { profile } from "../data/profile";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "ControlMania | Építészmérnök" },
-    { name: "description", content: "30 év építészmérnöki tapasztalat. Felelős műszaki vezetés és ingatlan-értékbecslés." },
+    { title: `ControlMania | ${profile.title}` },
+    { name: "description", content: "Építészmérnöki szolgáltatások: felelős műszaki vezetés és ingatlan-értékbecslés." },
   ];
 }
 
@@ -22,45 +23,69 @@ const services = [
 ];
 
 export default function Home({}: Route.ComponentProps) {
+  // @ts-ignore
   return (
     <div>
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <p className="text-sm font-medium text-stone-500">ÉPÍTÉSZMÉRNÖK</p>
-        <h1 className="mt-5 max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-stone-950 sm:text-6xl">
-          30 év építészmérnöki tapasztalat
-        </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-stone-600">
-          Építészmérnökként három évtizedes szakmai tapasztalattal vállalok felelős műszaki vezetést és meglévő ingatlanok értékbecslését.
-        </p>
-      </section>
-
-      <section className="border-y border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
-          <h2 className="text-2xl font-semibold tracking-tight text-stone-950">Szolgáltatások</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {services.map((service) => (
-              <Link
-                className="group flex min-h-40 flex-col justify-between border border-stone-200 p-6 transition hover:border-stone-500"
-                key={service.href}
-                to={service.href}
-              >
-                <div>
-                  <h3 className="text-xl font-semibold text-stone-900">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-stone-600">{service.description}</p>
-                </div>
-                <span className="mt-6 text-sm font-medium text-stone-800 group-hover:underline">Részletek <span aria-hidden="true">↗</span></span>
-              </Link>
-            ))}
+      <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-stone-900 sm:min-h-[680px]">
+        <img
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=85"
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/65 to-stone-950/25" />
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1fr_260px] md:gap-16 md:py-32">
+          <div>
+            <p className="text-xs font-bold tracking-[.2em] text-emerald-300">{profile.title.toLocaleUpperCase("hu-HU")}</p>
+            <h1 className="mt-7 max-w-3xl text-5xl leading-tight font-semibold tracking-[-.05em] text-white sm:text-6xl md:text-7xl">
+              {profile.name}
+            </h1>
+            <p className="mt-6 text-xl text-stone-200">{profile.experience}</p>
+            <p className="mt-6 max-w-xl text-base leading-8 text-stone-200">
+              Felelős műszaki vezetés és meglévő ingatlanok értékbecslése.
+            </p>
+            <Link className="mt-9 inline-flex w-fit items-center gap-6 bg-white px-6 py-4 text-sm font-semibold text-stone-950 transition hover:bg-emerald-100" to="/kapcsolat">
+              Kapcsolatfelvétel <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="w-full max-w-[220px] border border-white/30 bg-stone-950/35 p-2 backdrop-blur-sm md:justify-self-end">
+            <img
+              className="aspect-[4/5] w-full object-cover"
+              src={profile.portrait}
+              alt="Helyőrző a szakember portréfotójának"
+              width="640"
+              height="800"
+            />
+            <p className="px-2 pt-3 pb-2 text-center text-xs text-stone-300">A portréfotó cserélendő.</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto flex max-w-6xl flex-col gap-5 px-6 py-16 sm:flex-row sm:items-center sm:justify-between sm:py-20">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-stone-950">Kapcsolat</h2>
-          <p className="mt-2 text-sm leading-6 text-stone-600">Megkeresésével kapcsolatban az alábbi oldalon tud kapcsolatba lépni.</p>
+      <section className="border-y border-stone-200 bg-stone-100">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <p className="text-xs font-bold tracking-[.2em] text-emerald-900">SZAKMAI TERÜLETEK</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">Szolgáltatások</h2>
+            </div>
+            <span className="hidden text-sm text-stone-500 sm:block">01 — 02</span>
+          </div>
+          <div className="mt-9 grid gap-4 md:grid-cols-2">
+            {services.map((service) => (
+              <Link
+                className="group flex min-h-44 flex-col justify-between border border-stone-300 bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-emerald-800 hover:shadow-lg dark:bg-stone-900"
+                key={service.href}
+                to={service.href}
+              >
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight text-stone-900">{service.title}</h3>
+                  <p className="mt-4 text-sm leading-6 text-stone-600">{service.description}</p>
+                </div>
+                <span className="mt-7 flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold text-emerald-900 dark:border-stone-700 dark:text-emerald-300">Részletek <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">↗</span></span>
+              </Link>
+            ))}
+          </div>
         </div>
-        <Link className="inline-flex w-fit items-center gap-4 bg-stone-900 px-5 py-3 text-sm font-medium text-white hover:bg-stone-700" to="/kapcsolat">Kapcsolatfelvétel <span aria-hidden="true">↗</span></Link>
       </section>
     </div>
   );
