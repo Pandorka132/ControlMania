@@ -29,11 +29,11 @@
 }
 
 ::view-transition-old(route-content) {
-  animation: route-content-out 500ms ease both;
+  animation: route-content-out 300ms ease both;
 }
 
 ::view-transition-new(route-content) {
-  animation: route-content-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: route-content-in 300ms cubic-bezier(.57,1.07,1,1) both;
 }
 
 @keyframes route-content-out {
