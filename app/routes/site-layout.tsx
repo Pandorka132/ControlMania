@@ -2,20 +2,21 @@ import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router";
 
 const navItems = [
-  { to: "/szolgaltatasok/felelos-muszaki-vezetes", label: "Felelős műszaki vezetés" },
-  { to: "/szolgaltatasok/ingatlan-ertekbecsles", label: "Ingatlan-értékbecslés" },
+    { to: "/", label: "Home"},
+    { to: "/szolgaltatasok/felelos-muszaki-vezetes", label: "Felelős műszaki vezetés" },
+    { to: "/szolgaltatasok/ingatlan-ertekbecsles", label: "Ingatlan-értékbecslés" },
 ];
 
 export function meta() {
-  return [
-    { title: "ControlMania | Építészmérnök" },
-    { name: "description", content: "30 év építészmérnöki tapasztalat. Felelős műszaki vezetés és ingatlan-értékbecslés." },
-  ];
+    return [
+      { title: "ControlMania | Építészmérnök" },
+      { name: "description", content: "30 év építészmérnöki tapasztalat. Felelős műszaki vezetés és ingatlan-értékbecslés." },
+    ];
 }
 
 export default function SiteLayout() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900">
