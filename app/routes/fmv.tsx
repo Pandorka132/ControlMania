@@ -4,53 +4,28 @@ import type { Route } from "./+types/fmv";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Felelős műszaki vezetés | ControlMania" },
-    { name: "description", content: "Felelős műszaki vezetés – szakmai támogatás, műszaki ellenőrzés és átlátható kivitelezési folyamat." },
+    { name: "description", content: "Felelős műszaki vezetés, építészmérnöki tapasztalattal és szakmai odafigyeléssel." },
   ];
 }
+
+const points = [
+  ["01", "Dokumentáció és előírások", "A kivitelezés alapjául szolgáló dokumentumok, műszaki tartalom és vonatkozó követelmények figyelembevétele."],
+  ["02", "Munkafolyamatok összehangolása", "A kivitelezési folyamat szakmai követése, az egyes munkarészek megfelelő sorrendjének és összhangjának szem előtt tartása."],
+  ["03", "Minőség és szakszerűség", "A szakszerű munkavégzés és a műszaki követelmények teljesülésének figyelemmel kísérése."],
+  ["04", "Egyeztetés és dokumentálás", "Szakmai egyeztetés a projekt résztvevőivel és a szükséges dokumentáció kezelése."],
+];
 
 export default function FelelosMuszakiVezetes({}: Route.ComponentProps) {
   return (
     <>
-      <section className="subhero">
-        <div className="subhero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> SZOLGÁLTATÁS / 01</div>
-          <h1>Felelős műszaki<br /><em>vezetés.</em></h1>
-          <p className="hero-lead">A kivitelezés során minden döntésnek súlya van. A felelős műszaki vezetés célja, hogy az építési tevékenység szakszerűen, a vonatkozó követelmények figyelembevételével valósuljon meg.</p>
-          <Link className="button button-dark" to="/kapcsolat">Egyeztessünk a projektről <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className="subhero-image">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85" alt="Modern épület homlokzata alulnézetből" />
-          <span className="subhero-image-label">MŰSZAKI IRÁNYÍTÁS / KIVITELEZÉS</span>
-        </div>
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 md:grid-cols-2 md:py-28">
+        <div><p className="text-xs font-bold tracking-[.2em] text-emerald-900">SZOLGÁLTATÁS / 01</p><h1 className="mt-7 text-5xl leading-tight font-semibold tracking-[-.05em] sm:text-6xl">Felelős műszaki <span className="text-emerald-800">vezetés.</span></h1><p className="mt-8 max-w-xl text-base leading-8 text-stone-600">A kivitelezés során minden döntésnek súlya van. A felelős műszaki vezetés célja, hogy az építési tevékenység szakszerűen, a vonatkozó követelmények figyelembevételével valósuljon meg.</p><Link className="mt-8 inline-flex items-center gap-6 bg-stone-950 px-6 py-4 text-sm font-semibold text-white hover:bg-emerald-900" to="/kapcsolat">Egyeztessünk a projektről <span>↗</span></Link></div>
+        <div className="aspect-[5/4] overflow-hidden bg-stone-200"><img className="h-full w-full object-cover" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85" alt="Modern épület homlokzata" /></div>
       </section>
-      <section className="detail-intro section-wrap">
-        <div className="section-kicker">01 <span>—</span> A SZOLGÁLTATÁSRÓL</div>
-        <div className="detail-intro-copy">
-          <h2>A minőségi kivitelezés<br />a <em>folyamatnál</em> kezdődik.</h2>
-          <p>A felelős műszaki vezető a kivitelezési tevékenység szakmai irányításában tölt be meghatározó szerepet. Feladata, hogy a munkavégzés a dokumentációval, az előírásokkal és a szakmai követelményekkel összhangban történjen.</p>
-        </div>
-      </section>
-      <section className="detail-band">
-        <div className="section-wrap detail-band-grid">
-          <div><div className="section-kicker">02 <span>—</span> AMIRE FIGYELÜNK</div><h2>Rendszerben<br /><em>gondolkodva.</em></h2></div>
-          <div className="detail-points">
-            <article><span>01</span><div><h3>Dokumentáció és előírások</h3><p>A kivitelezés alapjául szolgáló dokumentumok, műszaki tartalom és vonatkozó követelmények figyelembevétele.</p></div></article>
-            <article><span>02</span><div><h3>Munkafolyamatok összehangolása</h3><p>A kivitelezési folyamat szakmai követése, az egyes munkarészek megfelelő sorrendjének és összhangjának szem előtt tartása.</p></div></article>
-            <article><span>03</span><div><h3>Minőség és szakszerűség</h3><p>A szakszerű munkavégzés és a műszaki követelmények teljesülésének figyelemmel kísérése.</p></div></article>
-            <article><span>04</span><div><h3>Egyeztetés és dokumentálás</h3><p>A projekt résztvevőivel történő szakmai egyeztetés és a szükséges dokumentáció kezelése.</p></div></article>
-          </div>
-        </div>
-      </section>
-      <section className="process-section section-wrap">
-        <div className="section-kicker">03 <span>—</span> EGYÜTTMŰKÖDÉS</div>
-        <div className="section-heading"><h2>Átlátható munka,<br /><em>az első egyeztetéstől.</em></h2><p>Minden építési projekt más. A közös munka a feladat, a körülmények és a szükséges jogosultsági keretek tisztázásával indul.</p></div>
-        <div className="process-steps">
-          <div><span>01</span><h3>Igényfelmérés</h3><p>A projekt és a tervezett kivitelezés megismerése.</p></div>
-          <div><span>02</span><h3>Feladat pontosítása</h3><p>A szükséges közreműködés és a keretek egyeztetése.</p></div>
-          <div><span>03</span><h3>Szakmai közreműködés</h3><p>A megállapodott feladatok ellátása a projekt során.</p></div>
-        </div>
-      </section>
-      <section className="closing-cta"><div className="closing-inner"><div className="section-kicker">04 <span>—</span> KAPCSOLAT</div><h2>Építkezik?<br />Kezdjük egy egyeztetéssel.</h2><p>Ismerjük meg a projektet, és beszéljük át a következő lépéseket.</p><Link className="button button-light" to="/kapcsolat">Kapcsolatfelvétel <span aria-hidden="true">↗</span></Link><span className="cta-watermark" aria-hidden="true">C.</span></div></section>
+      <section className="border-y border-stone-200 bg-stone-100"><div className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 md:grid-cols-[.7fr_1.3fr] md:gap-20 md:py-24"><p className="text-xs font-bold tracking-[.2em] text-emerald-900">01 / A SZOLGÁLTATÁSRÓL</p><div><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">A minőségi kivitelezés a <span className="text-emerald-800">folyamatnál</span> kezdődik.</h2><p className="mt-7 text-sm leading-8 text-stone-600">A felelős műszaki vezető a kivitelezési tevékenység szakmai irányításában tölt be meghatározó szerepet. Feladata, hogy a munkavégzés a dokumentációval, az előírásokkal és a szakmai követelményekkel összhangban történjen.</p></div></div></section>
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24"><p className="text-xs font-bold tracking-[.2em] text-emerald-900">02 / AMIRE FIGYELÜNK</p><h2 className="mt-5 text-4xl font-semibold tracking-tight">Rendszerben <span className="text-emerald-800">gondolkodva.</span></h2><div className="mt-12 grid gap-8 sm:grid-cols-2">{points.map(([n,title,body]) => <article className="flex gap-5 border-t border-stone-200 pt-6" key={n}><span className="text-xs font-bold text-emerald-800">{n}</span><div><h3 className="font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-stone-600">{body}</p></div></article>)}</div></section>
+      <section className="bg-stone-100"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24"><p className="text-xs font-bold tracking-[.2em] text-emerald-900">03 / EGYÜTTMŰKÖDÉS</p><h2 className="mt-5 text-4xl font-semibold tracking-tight">Átlátható munka, <span className="text-emerald-800">az első egyeztetéstől.</span></h2><div className="mt-10 grid gap-8 border-t border-stone-300 pt-7 md:grid-cols-3">{[["01","Igényfelmérés","A projekt és a tervezett kivitelezés megismerése."],["02","Feladat pontosítása","A szükséges közreműködés és a keretek egyeztetése."],["03","Szakmai közreműködés","A megállapodott feladatok ellátása a projekt során."]].map(([n,t,d]) => <article key={n}><span className="text-xs font-bold text-emerald-800">{n}</span><h3 className="mt-5 font-semibold">{t}</h3><p className="mt-3 text-sm leading-7 text-stone-600">{d}</p></article>)}</div></div></section>
+      <section className="bg-emerald-950 text-white"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24"><p className="text-xs font-bold tracking-[.2em] text-emerald-300">KAPCSOLAT</p><h2 className="mt-5 text-4xl font-semibold sm:text-5xl">Építkezik? Kezdjük egy egyeztetéssel.</h2><Link className="mt-8 inline-flex items-center gap-6 bg-white px-6 py-4 text-sm font-semibold text-stone-950 hover:bg-emerald-100" to="/kapcsolat">Kapcsolatfelvétel <span>↗</span></Link></div></section>
     </>
   );
 }
