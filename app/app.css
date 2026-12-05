@@ -5,60 +5,60 @@
  * Only the route content is captured; the shared header and footer stay still.
  */
 .route-content {
-  view-transition-name: route-content;
+    view-transition-name: route-content;
 }
 
 .site-header {
-  view-transition-name: site-header;
+    view-transition-name: site-header;
 }
 
 /* Keep the shared header above the animated route snapshot. */
 ::view-transition-group(route-content) {
-  z-index: 0;
+    z-index: 0;
 }
 
 ::view-transition-group(site-header) {
-  z-index: 1;
-  pointer-events: none;
+    z-index: 1;
+    pointer-events: none;
 }
 
 ::view-transition-old(site-header),
 ::view-transition-new(site-header) {
-  animation: none;
-  mix-blend-mode: normal;
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 ::view-transition-old(route-content) {
-  animation: route-content-out 300ms ease both;
+    animation: route-content-out 300ms ease both;
 }
 
 ::view-transition-new(route-content) {
-  animation: route-content-in 300ms cubic-bezier(.57,1.07,1,1) both;
+    animation: route-content-in 300ms cubic-bezier(.57, 1.07, 1, 1) both;
 }
 
 @keyframes route-content-out {
-  to {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
 }
 
 @keyframes route-content-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(route-content),
-  ::view-transition-new(route-content) {
-    animation-duration: 1ms;
-  }
+    ::view-transition-old(route-content),
+    ::view-transition-new(route-content) {
+        animation-duration: 1ms;
+    }
 }
 
 /*
@@ -67,143 +67,181 @@
  * Existing Tailwind color classes are mapped to these semantic tokens.
  */
 :root {
-  color-scheme: light;
+    color-scheme: light;
 
-  --page-bg: #fafaf9;
-  --surface-bg: #ffffff;
-  --surface-muted: #f5f5f4;
+    --page-bg: #fafaf9;
+    --surface-bg: #ffffff;
+    --surface-muted: #f5f5f4;
 
-  --text-primary: #1c1917;
-  --text-secondary: #57534e;
-  --text-muted: #78716c;
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #78716c;
 
-  --border-default: #e7e5e4;
-  --border-strong: #d6d3d1;
+    --border-default: #e7e5e4;
+    --border-strong: #d6d3d1;
 
-  /* Keep the original emerald shades and their original hierarchy. */
-  --accent: #064e3b;
-  --accent-strong: #065f46;
+    /* Keep the original emerald shades and their original hierarchy. */
+    --accent: #064e3b;
+    --accent-strong: #065f46;
 
-  --contrast-button-bg: #ffffff;
-  --contrast-button-text: #1c1917;
-  --contrast-button-hover: #e7e5e4;
+    --contrast-button-bg: #ffffff;
+    --contrast-button-text: #1c1917;
+    --contrast-button-hover: #e7e5e4;
 
-  --nav-button-bg: #292524;
-  --nav-button-text: #ffffff;
-  --nav-button-hover: #44403c;
+    --nav-button-bg: #292524;
+    --nav-button-text: #ffffff;
+    --nav-button-hover: #44403c;
 }
 
 :root.dark {
-  color-scheme: dark;
+    color-scheme: dark;
 
-  --page-bg: #171715;
-  --surface-bg: #1c1c1a;
-  --surface-muted: #22221f;
+    --page-bg: #171715;
+    --surface-bg: #1c1c1a;
+    --surface-muted: #22221f;
 
-  --text-primary: #f1f0eb;
-  --text-secondary: #deddd6;
-  --text-muted: #aaa89f;
+    --text-primary: #f1f0eb;
+    --text-secondary: #deddd6;
+    --text-muted: #aaa89f;
 
-  --border-default: #393933;
-  --border-strong: #494941;
+    --border-default: #393933;
+    --border-strong: #494941;
 
-  /* Restore the previous dark-theme accent shades. */
-  --accent: #8bc7a7;
-  --accent-strong: #80bd9d;
+    /* Restore the previous dark-theme accent shades. */
+    --accent: #8bc7a7;
+    --accent-strong: #80bd9d;
 
-  --contrast-button-bg: #f1f0eb;
-  --contrast-button-text: #171715;
-  --contrast-button-hover: #deddd6;
+    --contrast-button-bg: #f1f0eb;
+    --contrast-button-text: #171715;
+    --contrast-button-hover: #deddd6;
 
-  --nav-button-bg: #f1f0eb;
-  --nav-button-text: #171715;
-  --nav-button-hover: #deddd6;
+    --nav-button-bg: #f1f0eb;
+    --nav-button-text: #171715;
+    --nav-button-hover: #deddd6;
 }
 
 @layer utilities {
-  /* Surfaces */
-  .bg-stone-50 { background-color: var(--page-bg); }
-  .bg-white { background-color: var(--surface-bg); }
-  .bg-stone-100 { background-color: var(--surface-muted); }
+    /* Surfaces */
+    .bg-stone-50 {
+        background-color: var(--page-bg);
+    }
 
-  /* Main text hierarchy */
-  .text-stone-950,
-  .text-stone-900 { color: var(--text-primary); }
-  .text-stone-800,
-  .text-stone-700,
-  .text-stone-600 { color: var(--text-secondary); }
-  .text-stone-500 { color: var(--text-muted); }
+    .bg-white {
+        background-color: var(--surface-bg);
+    }
 
-  /* Borders and separators */
-  .border-stone-200 { border-color: var(--border-default); }
-  .border-stone-300 { border-color: var(--border-strong); }
+    .bg-stone-100 {
+        background-color: var(--surface-muted);
+    }
 
-  /* Accent color */
-  .text-emerald-900 { color: var(--accent); }
-  .text-emerald-800 { color: var(--accent-strong); }
-  .theme-hover-border:hover { border-color: var(--accent-strong); }
-  .theme-surface-hover:hover { background-color: var(--surface-muted); }
-  .theme-text-hover:hover { color: var(--text-primary); }
+    /* Main text hierarchy */
+    .text-stone-950,
+    .text-stone-900 {
+        color: var(--text-primary);
+    }
 
-  /* Navigation links look like buttons, with a persistent active state. */
-  .theme-nav-item {
-    background-color: transparent;
-    color: var(--text-secondary);
-    transition: background-color 180ms, color 180ms;
-  }
-  .theme-nav-item:hover,
-  .theme-nav-item.is-active {
-    background-color: var(--surface-muted);
-    color: var(--text-primary);
-  }
+    .text-stone-800,
+    .text-stone-700,
+    .text-stone-600 {
+        color: var(--text-secondary);
+    }
 
-  /* High-contrast buttons on top of photographic heroes */
-  .theme-contrast-button {
-    background-color: var(--contrast-button-bg);
-    color: var(--contrast-button-text);
-  }
-  .theme-contrast-button:hover {
-    background-color: var(--contrast-button-hover);
-  }
+    .text-stone-500 {
+        color: var(--text-muted);
+    }
 
-  /* Header navigation action button */
-  .theme-nav-button {
-    background-color: var(--nav-button-bg);
-    color: var(--nav-button-text);
-  }
-  .theme-nav-button:hover {
-    background-color: var(--nav-button-hover);
-  }
+    /* Borders and separators */
+    .border-stone-200 {
+        border-color: var(--border-default);
+    }
 
-  /*
-   * Set only the duration. Do not override transition-property:
-   * Tailwind's transition / transition-transform utilities must keep
-   * controlling which properties animate (including transforms).
-   */
-  .bg-stone-50,
-  .bg-white,
-  .bg-stone-100,
-  .text-stone-950,
-  .text-stone-900,
-  .text-stone-800,
-  .text-stone-700,
-  .text-stone-600,
-  .text-stone-500,
-  .border-stone-200,
-  .border-stone-300 {
-    transition-duration: 180ms;
-  }
+    .border-stone-300 {
+        border-color: var(--border-strong);
+    }
+
+    /* Accent color */
+    .text-emerald-900 {
+        color: var(--accent);
+    }
+
+    .text-emerald-800 {
+        color: var(--accent-strong);
+    }
+
+    .theme-hover-border:hover {
+        border-color: var(--accent-strong);
+    }
+
+    .theme-surface-hover:hover {
+        background-color: var(--surface-muted);
+    }
+
+    .theme-text-hover:hover {
+        color: var(--text-primary);
+    }
+
+    /* Navigation links look like buttons, with a persistent active state. */
+    .theme-nav-item {
+        background-color: transparent;
+        color: var(--text-secondary);
+        transition: background-color 180ms, color 180ms;
+    }
+
+    .theme-nav-item:hover,
+    .theme-nav-item.is-active {
+        background-color: var(--surface-muted);
+        color: var(--text-primary);
+    }
+
+    /* High-contrast buttons on top of photographic heroes */
+    .theme-contrast-button {
+        background-color: var(--contrast-button-bg);
+        color: var(--contrast-button-text);
+    }
+
+    .theme-contrast-button:hover {
+        background-color: var(--contrast-button-hover);
+    }
+
+    /* Header navigation action button */
+    .theme-nav-button {
+        background-color: var(--nav-button-bg);
+        color: var(--nav-button-text);
+    }
+
+    .theme-nav-button:hover {
+        background-color: var(--nav-button-hover);
+    }
+
+    /*
+     * Set only the duration. Do not override transition-property:
+     * Tailwind's transition / transition-transform utilities must keep
+     * controlling which properties animate (including transforms).
+     */
+    .bg-stone-50,
+    .bg-white,
+    .bg-stone-100,
+    .text-stone-950,
+    .text-stone-900,
+    .text-stone-800,
+    .text-stone-700,
+    .text-stone-600,
+    .text-stone-500,
+    .border-stone-200,
+    .border-stone-300 {
+        transition-duration: 180ms;
+    }
 
 }
 
 @layer components {
-  .contact-btn {
-    @apply mt-9 inline-flex w-fit items-center gap-6 px-6 py-4 text-sm font-semibold transition rounded-md;
-    background-color: var(--contrast-button-bg);
-    color: var(--contrast-button-text);
-  }
+    .contact-btn {
+        @apply mt-9 inline-flex w-fit items-center gap-6 px-6 py-4 text-sm font-semibold transition rounded-md;
+        background-color: var(--contrast-button-bg);
+        color: var(--contrast-button-text);
+    }
 
-  .contact-btn:hover {
-    background-color: var(--contrast-button-hover);
-  }
+    .contact-btn:hover {
+        background-color: var(--contrast-button-hover);
+    }
 }
