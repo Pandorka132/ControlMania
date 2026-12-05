@@ -73,7 +73,6 @@ export default function Home({}: Route.ComponentProps) {
                             <p className="text-xs font-bold tracking-[.2em] text-emerald-900">SZAKMAI TERÜLETEK</p>
                             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">Szolgáltatások</h2>
                         </div>
-                        <span className="hidden text-sm text-stone-500 sm:block">01 — 02</span>
                     </div>
                     <div className="mt-9 grid gap-4 md:grid-cols-2">
                         {services.map((service) => (
