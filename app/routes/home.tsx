@@ -1,6 +1,7 @@
 import {Link} from "react-router";
 import type {Route} from "./+types/home";
 import {profile} from "../data/profile";
+import {IconArrowUpRight} from "../components/icons";
 
 export function meta({}: Route.MetaArgs) {
     return [
@@ -51,7 +52,7 @@ export default function Home({}: Route.ComponentProps) {
                             Felelős műszaki vezetés és meglévő ingatlanok értékbecslése.
                         </p>
                         <Link viewTransition className="contact-btn" to="/kapcsolat">
-                            Kapcsolatfelvétel <span aria-hidden="true">↗</span>
+                            Kapcsolatfelvétel <IconArrowUpRight className="size-4"/>
                         </Link>
                     </div>
                     <div className="w-full max-w-64  md:justify-self-end">
@@ -87,9 +88,7 @@ export default function Home({}: Route.ComponentProps) {
                                     <p className="mt-4 text-sm leading-6 text-stone-600">{service.description}</p>
                                 </div>
                                 <span
-                                    className="mt-7 flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold text-emerald-900">Részletek <span
-                                    aria-hidden="true"
-                                    className="transition-transform group-hover:translate-x-1">↗</span></span>
+                                    className="mt-7 flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold text-emerald-900">Részletek <IconArrowUpRight className="size-4 transition-transform group-hover:translate-x-1"/></span>
                             </Link>
                         ))}
                     </div>
