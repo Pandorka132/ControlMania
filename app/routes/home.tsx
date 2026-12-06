@@ -41,10 +41,10 @@ export default function Home({}: Route.ComponentProps) {
                 <div
                     className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/65 to-stone-950/25"/>
                 <div
-                    className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 md:grid-cols-[1fr_260px] md:gap-16 md:py-32">
-                    <div>
+                    className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[1fr_260px] md:gap-16 md:py-32">
+                    <div className="flex flex-col items-center text-center md:items-start md:text-left">
                         <p className="text-xs font-bold tracking-[.2em] text-emerald-300">{profile.title.toLocaleUpperCase("hu-HU")}</p>
-                        <h1 className="mt-7 max-w-3xl text-5xl leading-tight font-semibold tracking-[-.05em] text-white sm:text-6xl md:text-7xl">
+                        <h1 className="mt-7 max-w-3xl text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-7xl">
                             {profile.name}
                         </h1>
                         <p className="mt-6 text-xl text-stone-200">{profile.experience}</p>
@@ -55,7 +55,7 @@ export default function Home({}: Route.ComponentProps) {
                             Kapcsolatfelvétel <IconArrowUpRight className="size-4"/>
                         </Link>
                     </div>
-                    <div className="w-full max-w-64  md:justify-self-end">
+                    <div className="mx-auto w-full max-w-56 md:mx-0 md:max-w-64 md:justify-self-end">
                         <img
                             className="aspect-4/5 w-full object-cover rounded-lg"
                             src={profile.portrait}
