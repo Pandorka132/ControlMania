@@ -101,7 +101,7 @@ type ServiceCtaProps = {
 export function ServiceCta({title}: ServiceCtaProps) {
     return (
         <section className="bg-emerald-950 text-white">
-            <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24">
+            <div className="mx-auto flex max-w-7xl flex-col items-center px-5 py-20 text-center sm:px-8 md:items-start md:py-24 md:text-left">
                 <p className="text-xs font-bold tracking-[.2em] text-emerald-300">KAPCSOLAT</p>
                 <h2 className="mt-5 max-w-4xl text-3xl font-semibold sm:text-5xl">{title}</h2>
                 <Link viewTransition className="contact-btn" to="/kapcsolat">Kapcsolatfelvétel <IconArrowUpRight className="size-4"/></Link>
