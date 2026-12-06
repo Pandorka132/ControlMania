@@ -241,7 +241,13 @@
         color: var(--contrast-button-text);
     }
 
-    @media (min-width: 640px) {\n        .contact-btn {\n            width: fit-content;\n        }\n    }\n\n    .contact-btn:hover {
+    @media (min-width: 640px) {
+        .contact-btn {
+            width: fit-content;
+        }
+    }
+
+    .contact-btn:hover {
         background-color: var(--contrast-button-hover);
     }
 }
