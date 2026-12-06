@@ -42,7 +42,7 @@ export default function Home({}: Route.ComponentProps) {
                     className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/65 to-stone-950/25"/>
                 <div
                     className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[1fr_260px] md:gap-16 md:py-32">
-                    <div>
+                    <div className="flex flex-col items-center text-center md:items-start md:text-left">
                         <p className="text-xs font-bold tracking-[.2em] text-emerald-300">{profile.title.toLocaleUpperCase("hu-HU")}</p>
                         <h1 className="mt-7 max-w-3xl text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-7xl">
                             {profile.name}
