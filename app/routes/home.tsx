@@ -42,27 +42,27 @@ export default function Home({}: Route.ComponentProps) {
                     className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/65 to-stone-950/25"/>
                 <div
                     className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[1fr_260px] md:gap-16 md:py-32">
-                    <div className="flex flex-col items-center text-center md:items-start md:text-left">
-                        <p className="text-xs font-bold tracking-[.2em] text-emerald-300">{profile.title.toLocaleUpperCase("hu-HU")}</p>
-                        <h1 className="mt-7 max-w-3xl text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-7xl">
-                            {profile.name}
-                        </h1>
-                        <p className="mt-6 text-xl text-stone-200">{profile.experience}</p>
-                        <p className="mt-6 max-w-xl text-base leading-8 text-stone-200">
-                            Felelős műszaki vezetés és meglévő ingatlanok értékbecslése.
-                        </p>
-                        <Link viewTransition className="contact-btn" to="/kapcsolat">
-                            Kapcsolatfelvétel <IconArrowUpRight className="size-4"/>
-                        </Link>
-                    </div>
-                    <div className="mx-auto w-full max-w-56 md:mx-0 md:max-w-64 md:justify-self-end">
+                    <p className="text-center text-xs font-bold tracking-[.2em] text-emerald-300 md:text-left">{profile.title.toLocaleUpperCase("hu-HU")}</p>
+                    <h1 className="mt-7 max-w-3xl text-center text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-left md:text-7xl">
+                        {profile.name}
+                    </h1>
+                    <div className="mx-auto w-full max-w-56 md:col-start-2 md:row-start-1 md:row-span-5 md:mx-0 md:flex md:items-center md:justify-self-end md:max-w-64">
                         <img
-                            className="aspect-4/5 w-full object-cover rounded-lg"
+                            className="aspect-4/5 w-full rounded-lg object-cover"
                             src={profile.portrait}
                             alt="Helyőrző a szakember portréfotójának"
                             width="640"
                             height="800"
                         />
+                    </div>
+                    <p className="mt-6 text-center text-xl text-stone-200 md:text-left">{profile.experience}</p>
+                    <p className="mt-6 max-w-xl text-center text-base leading-8 text-stone-200 md:text-left">
+                        Felelős műszaki vezetés és meglévő ingatlanok értékbecslése.
+                    </p>
+                    <div className="flex justify-center md:justify-start">
+                        <Link viewTransition className="contact-btn" to="/kapcsolat">
+                            Kapcsolatfelvétel <IconArrowUpRight className="size-4"/>
+                        </Link>
                     </div>
                 </div>
             </section>
