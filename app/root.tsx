@@ -1,6 +1,7 @@
 import {isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration} from "react-router";
 import type {Route} from "./+types/root";
 import "./app.css";
+import {IconArrowUpRight} from "./components/icons";
 
 export const links: Route.LinksFunction = () => [
     {rel: "preconnect", href: "https://fonts.googleapis.com"},
@@ -31,5 +32,5 @@ export function ErrorBoundary({error}: Route.ErrorBoundaryProps) {
     return <main className="error-page"><span className="eyebrow">CONTROLMANIA</span>
         <h1>{isNotFound ? "Ez az oldal nem található." : "Valami félrement."}</h1>
         <p>{isNotFound ? "A keresett oldal lehet, hogy már nem létezik." : "Kérjük, próbálja újra később."}</p><a
-            className="button button-dark" href="/">Vissza a főoldalra <span aria-hidden="true">↗</span></a></main>;
+            className="button button-dark" href="/">Vissza a főoldalra <IconArrowUpRight className="size-4"/></a></main>;
 }

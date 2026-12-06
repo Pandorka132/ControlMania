@@ -1,4 +1,5 @@
 import {Link} from "react-router";
+import {IconArrowUpRight} from "./icons";
 
 type ServiceItem = {
     title: string;
@@ -22,7 +23,7 @@ export function ServiceHero({image, overlayClassName, title, description, action
                 <p className="text-xs font-bold tracking-[.2em] text-emerald-300">SZOLGÁLTATÁS</p>
                 <h1 className="mt-7 max-w-3xl text-5xl leading-tight font-semibold tracking-[-.05em] text-white sm:text-6xl md:text-7xl">{title}</h1>
                 <p className="mt-8 max-w-2xl text-base leading-8 text-stone-200">{description}</p>
-                <Link viewTransition className="contact-btn" to="/kapcsolat">{actionLabel} <span>↗</span></Link>
+                <Link viewTransition className="contact-btn" to="/kapcsolat">{actionLabel} <IconArrowUpRight className="size-4"/></Link>
             </div>
         </section>
     );
@@ -103,7 +104,7 @@ export function ServiceCta({title}: ServiceCtaProps) {
             <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24">
                 <p className="text-xs font-bold tracking-[.2em] text-emerald-300">KAPCSOLAT</p>
                 <h2 className="mt-5 text-4xl font-semibold sm:text-5xl">{title}</h2>
-                <Link viewTransition className="contact-btn" to="/kapcsolat">Kapcsolatfelvétel <span>↗</span></Link>
+                <Link viewTransition className="contact-btn" to="/kapcsolat">Kapcsolatfelvétel <IconArrowUpRight className="size-4"/></Link>
             </div>
         </section>
     );
