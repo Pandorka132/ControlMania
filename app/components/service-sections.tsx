@@ -19,9 +19,9 @@ export function ServiceHero({image, overlayClassName, title, description, action
         <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-stone-900 sm:min-h-[680px]">
             <img className="absolute inset-0 -z-20 h-full w-full object-cover" src={image} alt=""/>
             <div className={`absolute inset-0 -z-10 ${overlayClassName}`}/>
-            <div className="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-5 py-20 text-center sm:px-8 sm:py-24 md:items-start md:py-32 md:text-left">
                 <p className="text-xs font-bold tracking-[.2em] text-emerald-300">SZOLGÁLTATÁS</p>
-                <h1 className="mt-7 max-w-3xl text-5xl leading-tight font-semibold tracking-[-.05em] text-white sm:text-6xl md:text-7xl">{title}</h1>
+                <h1 className="mt-7 max-w-3xl text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-7xl">{title}</h1>
                 <p className="mt-8 max-w-2xl text-base leading-8 text-stone-200">{description}</p>
                 <Link viewTransition className="contact-btn" to="/kapcsolat">{actionLabel} <IconArrowUpRight className="size-4"/></Link>
             </div>
@@ -103,7 +103,7 @@ export function ServiceCta({title}: ServiceCtaProps) {
         <section className="bg-emerald-950 text-white">
             <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-24">
                 <p className="text-xs font-bold tracking-[.2em] text-emerald-300">KAPCSOLAT</p>
-                <h2 className="mt-5 text-4xl font-semibold sm:text-5xl">{title}</h2>
+                <h2 className="mt-5 max-w-4xl text-3xl font-semibold sm:text-5xl">{title}</h2>
                 <Link viewTransition className="contact-btn" to="/kapcsolat">Kapcsolatfelvétel <IconArrowUpRight className="size-4"/></Link>
             </div>
         </section>
