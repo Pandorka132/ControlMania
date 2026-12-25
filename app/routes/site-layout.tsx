@@ -5,8 +5,9 @@ import {IconClose, IconMenu, IconMoon, IconSun} from "../components/icons";
 
 const navItems = [
     {to: "/", label: "Kezdőlap"},
+    {to: "/szolgaltatasok/muszaki-ellenor", label: "Műszaki Ellenőr"},
     {to: "/szolgaltatasok/felelos-muszaki-vezetes", label: "Felelős műszaki vezetés"},
-    {to: "/szolgaltatasok/ingatlan-ertekbecsles", label: "Ingatlan-értékbecslés"},
+    /*{to: "/szolgaltatasok/ingatlan-ertekbecsles", label: "Ingatlan-értékbecslés"},*/
 ];
 
 export function meta() {

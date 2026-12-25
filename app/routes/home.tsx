@@ -15,15 +15,20 @@ export function meta({}: Route.MetaArgs) {
 
 const services = [
     {
+        title: "Műszaki ellenőr",
+        description: "Izé.",
+        href: "/szolgaltatasok/muszaki-ellenor",
+    },
+    {
         title: "Felelős műszaki vezetés",
         description: "Építési kivitelezések műszaki vezetése.",
         href: "/szolgaltatasok/felelos-muszaki-vezetes",
     },
-    {
+    /*{
         title: "Ingatlan-értékbecslés",
         description: "Meglévő ingatlanok értékének meghatározása.",
         href: "/szolgaltatasok/ingatlan-ertekbecsles",
-    },
+    },*/
 ];
 
 export default function Home({}: Route.ComponentProps) {
@@ -57,7 +62,7 @@ export default function Home({}: Route.ComponentProps) {
                     </div>
                     <p className="mt-5 text-center text-xl text-stone-200 md:text-left">{profile.experience}</p>
                     <p className="mt-4 max-w-xl text-center text-base leading-8 text-stone-200 md:text-left">
-                        Felelős műszaki vezetés és meglévő ingatlanok értékbecslése.
+                        Magasépítési kivitelezési munkákhoz kapcsolódó mérnöki szolgáltatások.
                     </p>
                     <div className="mt-6 flex justify-center md:justify-start">
                         <Link viewTransition className="contact-btn" to="/kapcsolat">
@@ -69,12 +74,6 @@ export default function Home({}: Route.ComponentProps) {
 
             <section className="border-y border-stone-200 bg-stone-100">
                 <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-                    <div className="flex items-end justify-between gap-6">
-                        <div>
-                            <p className="text-xs font-bold tracking-[.2em] text-emerald-900">SZAKMAI TERÜLETEK</p>
-                            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">Szolgáltatások</h2>
-                        </div>
-                    </div>
                     <div className="mt-9 grid gap-4 md:grid-cols-2">
                         {services.map((service) => (
                             <Link

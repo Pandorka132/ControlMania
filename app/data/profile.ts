@@ -1,6 +1,6 @@
 export const profile = {
     // A szögletes zárójelben szereplő értékeket publikálás előtt cseréld le.
-    name: "Lődy Zsuzsa",
+    name: "Controlmania\nMérnökiroda",
     title: "Építészmérnök",
     experience: "30 év szakmai tapasztalat",
     portrait: "/images/portrait-placeholder.svg",

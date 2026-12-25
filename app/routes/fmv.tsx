@@ -1,5 +1,5 @@
 import type {Route} from "./+types/fmv";
-import {ServiceCta, ServiceFeatureGrid, ServiceHero, ServiceIntro, ServiceProcess} from "../components/service-sections";
+import {ServiceCta, ServiceFeatureGrid, ServiceHero, ServiceIntro, ServiceProcess} from "~/components/service-sections";
 
 export function meta({}: Route.MetaArgs) {
     return [
