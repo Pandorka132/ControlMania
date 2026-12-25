@@ -16,7 +16,7 @@ export function meta({}: Route.MetaArgs) {
 const services = [
     {
         title: "Műszaki ellenőr",
-        description: "Izé.",
+        description: "Munka folyamatának mérnöki ellenőrzése.",
         href: "/szolgaltatasok/muszaki-ellenor",
     },
     {
@@ -47,9 +47,9 @@ export default function Home({}: Route.ComponentProps) {
                     className="absolute inset-0 -z-10 bg-gradient-to-r from-stone-950/85 via-stone-950/65 to-stone-950/25"/>
                 <div
                     className="mx-auto grid w-full max-w-7xl items-center gap-y-0 px-5 py-20 sm:px-8 sm:py-24 md:grid-cols-[1fr_260px] md:gap-x-16 md:py-32">
-                    <p className="text-center text-xs font-bold tracking-[.2em] text-emerald-300 md:text-left">{profile.title.toLocaleUpperCase("hu-HU")}</p>
-                    <h1 className="mt-4 max-w-3xl text-center text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-left md:text-7xl">
-                        {profile.name}
+                    {/*<p className="text-center text-xs font-bold tracking-[.2em] text-emerald-300 md:text-left">{profile.title.toLocaleUpperCase("hu-HU")}</p>*/}
+                    <h1 className="mt-4 max-w-3xl text-center text-4xl leading-tight font-semibold tracking-[-.045em] text-white sm:text-6xl md:text-left md:text-8xl">
+                        <span className="text-emerald-800">Controlmania</span><br/> <p className="text-6xl">Mérnökiroda</p>
                     </h1>
                     <div className="mx-auto w-full max-w-56 md:col-start-2 md:row-start-1 md:row-span-6 md:mx-0 md:flex md:items-center md:justify-self-end md:max-w-64">
                         <img

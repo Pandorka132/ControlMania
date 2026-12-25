@@ -1,6 +1,16 @@
 import type {Route} from "./+types/muszaki-ellenor";
 import {ServiceCta, ServiceFeatureGrid, ServiceHero, ServiceIntro, ServiceProcess} from "~/components/service-sections";
 
+export function meta({}: Route.MetaArgs) {
+    return [
+        {title: "Műszaki ellenőr | ControlMania"},
+        {
+            name: "description",
+            content: "Felelős műszaki vezetés, építészmérnöki tapasztalattal és szakmai odafigyeléssel."
+        },
+    ];
+}
+
 export default function MuszakiEllenor({}: Route.ComponentProps) {
     return (
         <>
